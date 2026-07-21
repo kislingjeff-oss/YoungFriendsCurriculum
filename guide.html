@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Guide for Young Friends &mdash; Auditing Our History</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #ffffff;
+    --ink: #3a3a3a;
+    --muted: #6f6a63;
+    --sage: #cfe0cf;
+    --sage-deep: #7fa07f;
+    --sky: #d5e4ef;
+    --sky-deep: #7fa0bd;
+    --sand: #f0e6d6;
+    --clay: #e9d3c8;
+    --clay-deep: #c69a86;
+    --lav: #e2dcef;
+    --lav-deep: #9d8fc0;
+    --line: #e7e2d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px 18px;
+    background: linear-gradient(180deg, var(--lav) 0%, var(--sky) 100%);
+  }
+  nav h2 {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.55); }
+  nav a.active { background: var(--paper); font-weight: 600; }
+  nav a .n { display:inline-block; width: 20px; color: var(--lav-deep); font-weight: 700; }
+  .nav-actions { margin-top: 22px; }
+  .btn {
+    font-family: inherit; font-size: 0.85rem; border: none; border-radius: 10px;
+    padding: 10px 12px; cursor: pointer; background: var(--paper); color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06); width: 100%;
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+
+  main { padding: 48px 56px 96px; }
+  .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--clay-deep); margin-bottom: 10px;
+  }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 1.03rem; max-width: 62ch; }
+
+  .care {
+    background: var(--sand);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 28px 0 40px;
+    max-width: 66ch;
+  }
+  .care h3 { margin: 0 0 8px; font-size: 1rem; color: var(--clay-deep); }
+  .care p { margin: 0; font-size: 0.95rem; }
+
+  section.unit {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 32px 34px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.04);
+    scroll-margin-top: 20px;
+  }
+  section.unit h3.unit-title {
+    font-size: 1.32rem; margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .badge {
+    font-size: 0.82rem; font-weight: 700; color: #fff;
+    border-radius: 8px; padding: 4px 10px; letter-spacing: 0.03em;
+  }
+  .u1 .badge { background: var(--sage-deep); }
+  .u2 .badge { background: var(--clay-deep); }
+  .u3 .badge { background: var(--sky-deep); }
+  .u4 .badge { background: var(--lav-deep); }
+  .unit-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; }
+
+  .quote {
+    font-style: italic; color: var(--muted);
+    border-left: 4px solid var(--line);
+    padding: 6px 0 6px 18px; margin: 0 0 22px;
+  }
+  .u1 .quote { border-color: var(--sage); }
+  .u2 .quote { border-color: var(--clay); }
+  .u3 .quote { border-color: var(--sky); }
+  .u4 .quote { border-color: var(--lav); }
+
+  .block { margin: 22px 0; }
+  .block h4 {
+    font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--sage-deep); margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .u2 .block h4 { color: var(--clay-deep); }
+  .u3 .block h4 { color: var(--sky-deep); }
+  .u4 .block h4 { color: var(--lav-deep); }
+  .block h4 .ico { font-size: 1.05rem; }
+  .block p { margin: 0 0 10px; }
+  .block ul, .block ol { margin: 0; padding-left: 22px; }
+  .block li { margin-bottom: 8px; }
+
+  .words { display: flex; flex-wrap: wrap; gap: 10px; }
+  .word {
+    background: var(--sand); border-radius: 12px; padding: 10px 14px;
+    font-size: 0.9rem; max-width: 260px;
+  }
+  .word b { display: block; color: var(--ink); }
+  .word span { color: var(--muted); font-size: 0.85rem; }
+
+  .journal {
+    width: 100%; min-height: 70px; resize: vertical;
+    font-family: inherit; font-size: 0.95rem; color: var(--ink);
+    background: var(--sand); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; line-height: 1.5;
+  }
+  .journal:focus { outline: 2px solid var(--lav-deep); background: #fffef9; }
+  .saved-flag { font-size: 0.75rem; color: var(--sage-deep); margin-top: 6px; opacity: 0; transition: opacity 0.2s; }
+  .saved-flag.show { opacity: 1; }
+
+  .people {
+    background: var(--paper); border-radius: 18px; padding: 30px 34px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.04); margin-bottom: 30px;
+  }
+  .people h3 { margin: 0 0 16px; font-size: 1.25rem; }
+  .pcard { border-top: 1px solid var(--line); padding: 14px 0; }
+  .pcard:first-of-type { border-top: none; }
+  .pcard b { color: var(--ink); }
+  .pcard p { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
+
+  .covenant {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--lav) 100%);
+    border-radius: 18px; padding: 32px 34px; margin-bottom: 30px;
+  }
+  .covenant h3 { margin: 0 0 14px; font-size: 1.25rem; }
+  .covenant ol { margin: 0; padding-left: 22px; }
+  .covenant li { margin-bottom: 10px; }
+
+  footer.pf { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 20px 0 0; }
+
+  @media print {
+    nav { display: none; }
+    .wrap { grid-template-columns: 1fr; max-width: none; }
+    main { padding: 0; }
+    section.unit, .people, .covenant { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .btn, .nav-actions { display: none; }
+    .journal { background:#fff; border:none; border-bottom:1px solid #ccc; }
+  }
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; }
+    main { padding: 32px 22px 64px; }
+  }
+</style>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="topbar" style="position:relative"><div class="topbar-inner"><a class="brand" href="index.html">Auditing Our History<small>An Electronic Textbook for Young Friends</small></a><a class="navlink" href="index.html">Home</a><a class="navlink" href="audit.html">The Audit</a><a class="navlink active" href="guide.html">Study Guide</a><a class="navlink" href="library.html">Library</a><a class="navlink" href="facilitator.html">For Leaders</a></div></div>
+<div class="wrap">
+  <nav id="nav">
+    <h2>Study Guide</h2>
+    <a href="#intro" data-target="intro"><span class="n">&bull;</span>Start Here</a>
+    <a href="#u1" data-target="u1"><span class="n">1</span>Local Silences</a>
+    <a href="#u2" data-target="u2"><span class="n">2</span>Good Intentions</a>
+    <a href="#u3" data-target="u3"><span class="n">3</span>Relationship</a>
+    <a href="#u4" data-target="u4"><span class="n">4</span>Real Repair</a>
+    <a href="#people" data-target="people"><span class="n">&bull;</span>People &amp; Places</a>
+    <a href="#covenant" data-target="covenant"><span class="n">&bull;</span>Our Covenant</a>
+    <div class="nav-actions">
+      <button class="btn" onclick="window.print()">Print this guide</button>
+    </div>
+  </nav>
+
+  <main>
+    <header id="intro">
+      <div class="eyebrow">A Quaker Meeting &middot; Study Guide for Young Friends</div>
+      <h1>Auditing Our History: How We Teach Where We Come From</h1>
+      <p class="lead">This guide is for young Friends (teens). Over four units, we look honestly at how Quakers were part of the harm done to Native families through Indian boarding schools &mdash; and at what it means, for us, to help repair that harm today. Each unit gives you background, key words, questions to talk through together, something to do, and space to sit with what you feel.</p>
+
+      <div class="care">
+        <h3>A word of care before we begin</h3>
+        <p>Some of this is hard. Real children were taken from their families, and some of them died far from home and are buried near us. You are allowed to feel sad, angry, or unsettled. Those feelings are honest, and they belong in Meeting. Take breaks when you need them, and bring your questions to a trusted adult. The goal is not guilt &mdash; it is truth, and the responsibility that truth gives us.</p>
+      </div>
+    </header>
+
+    <section class="unit u1" id="u1">
+      <h3 class="unit-title"><span class="badge">Unit 1</span> Our Local Silences</h3>
+      <p class="unit-sub">The history is not far away. It is in the ground we walk on.</p>
+      <p class="quote">&ldquo;The gap does not announce itself. It ran alongside me for decades&hellip; I was given no map for any of it.&rdquo;</p>
+
+      <div class="block">
+        <h4><span class="ico">&#9758;</span> What this is about</h4>
+        <p>It is easy to think hard history happened somewhere else, long ago. But near West Branch, Iowa, Quakers ran a small storefront school for Native children, operated by Benjamin and Elizabeth Miles. In the same era, a Quaker agent named J.D. Miles &mdash; at the Cheyenne-Arapaho Agency, far to the south &mdash; signed papers sending 227 Arapaho and Cheyenne children to the Carlisle boarding school in Pennsylvania. And in the West Branch, Iowa, cemetery lie the unmarked graves of two children who died in that system: Grace Yellowhair, age fifteen, and Theodore Rogers, age eight. Scattergood Friends School sits only two miles from that cemetery. The stories are close enough to walk to.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#9998;</span> Key words</h4>
+        <div class="words">
+          <div class="word"><b>Complicity</b><span>Being part of a harm, even without meaning to.</span></div>
+          <div class="word"><b>Assimilation</b><span>Forcing people to give up their language and culture to become like the group in power.</span></div>
+          <div class="word"><b>Unmarked grave</b><span>A burial with no stone or record naming who lies there.</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128172;</span> Talk it through</h4>
+        <ul>
+          <li>Why do you think we learn about far-away history more easily than the history right next to us?</li>
+          <li>What would it mean to know the actual names and ages of children who died near our Meeting &mdash; instead of a general fact about &ldquo;boarding schools&rdquo;?</li>
+          <li>Whose job is it to remember Grace Yellowhair and Theodore Rogers?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128506;</span> Do something</h4>
+        <p>With an adult, map the distances: your Meeting, West Branch, the cemetery, Scattergood. If it is possible and welcome, visit the cemetery together, quietly and respectfully. History changes when you stand where it happened.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#10000;</span> Sit with it</h4>
+        <p>What is one story about the land near you that you were never taught? Write it &mdash; or write the question you now want to ask.</p>
+        <textarea class="journal" data-key="u1" placeholder="Write your reflection here&hellip;"></textarea>
+        <div class="saved-flag">Saved</div>
+      </div>
+    </section>
+
+    <section class="unit u2" id="u2">
+      <h3 class="unit-title"><span class="badge">Unit 2</span> When Good Intentions Cause Harm</h3>
+      <p class="unit-sub">People can mean well and still do great damage.</p>
+      <p class="quote">&ldquo;A narrative of benevolence is an unusually effective concealing device precisely because it is sincere.&rdquo;</p>
+
+      <div class="block">
+        <h4><span class="ico">&#9758;</span> What this is about</h4>
+        <p>Many Quakers who ran boarding schools truly believed they were helping Native children. That sincerity is exactly what makes the story hard: it is tempting to let &ldquo;they meant well&rdquo; be the end of the sentence. But good intentions did not stop the harm. Children lost their languages, their families, and sometimes their lives. Part of growing up is learning that our intentions are not the same as our impact &mdash; and that faithfulness means looking honestly at both.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#9998;</span> Key words</h4>
+        <div class="words">
+          <div class="word"><b>Benevolence</b><span>The belief that you are doing good, or being kind.</span></div>
+          <div class="word"><b>Intention vs. impact</b><span>What we mean to do vs. what actually happens to others.</span></div>
+          <div class="word"><b>Peace policy</b><span>A U.S. government plan that put churches, including Quakers, in charge of managing Native peoples &mdash; alongside the taking of their land.</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128172;</span> Talk it through</h4>
+        <ul>
+          <li>Have you ever hurt someone while trying to help? What did you learn?</li>
+          <li>Why is &ldquo;but they meant well&rdquo; a comforting thing to say? Who does it comfort?</li>
+          <li>What is the difference between real spiritual faithfulness and just being sure you are right?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128506;</span> Do something</h4>
+        <p>In pairs, write two versions of the same event: one told only through the good intentions of the adults, one told through the experience of the child. Read them aloud. Notice what each version hides.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#10000;</span> Sit with it</h4>
+        <p>When is it hardest for you to admit your impact does not match your intentions?</p>
+        <textarea class="journal" data-key="u2" placeholder="Write your reflection here&hellip;"></textarea>
+        <div class="saved-flag">Saved</div>
+      </div>
+    </section>
+
+    <section class="unit u3" id="u3">
+      <h3 class="unit-title"><span class="badge">Unit 3</span> Truth Travels Through Relationship</h3>
+      <p class="unit-sub">Some things you cannot learn from a book alone.</p>
+      <p class="quote">&ldquo;A withholding is not a gap in the information; it is a break in a relationship.&rdquo;</p>
+
+      <div class="block">
+        <h4><span class="ico">&#9758;</span> What this is about</h4>
+        <p>It is easy to treat Native history like missing homework &mdash; facts to look up and check off. But these are living peoples with living leaders, not &ldquo;vanished&rdquo; figures from long ago. In Iowa today, the Great Plains Action Society is Indigenous-led and active right now. Truth about these histories moves through real, accountable relationships &mdash; slowly, and with respect. Stories have rules: we do not own the histories entrusted to us, and we ask permission before repeating them.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#9998;</span> Key words</h4>
+        <div class="words">
+          <div class="word"><b>Sovereignty</b><span>The right of Native nations to govern themselves.</span></div>
+          <div class="word"><b>Accountable</b><span>Answerable to real people, not just to yourself.</span></div>
+          <div class="word"><b>Consent</b><span>Asking, and honoring the answer &mdash; including &ldquo;no.&rdquo;</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128172;</span> Talk it through</h4>
+        <ul>
+          <li>What is the difference between learning about someone and being in relationship with them?</li>
+          <li>Why might a community not want its story repeated by outsiders?</li>
+          <li>What does it mean that Native leaders and movements are here, today, and not only in the past?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128506;</span> Do something</h4>
+        <p>As a group, learn about the Great Plains Action Society from what they themselves share publicly. Notice: are you following their lead, or making assumptions? Practice asking before sharing a story that is not yours.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#10000;</span> Sit with it</h4>
+        <p>Whose story have you repeated without asking? What would it look like to ask first?</p>
+        <textarea class="journal" data-key="u3" placeholder="Write your reflection here&hellip;"></textarea>
+        <div class="saved-flag">Saved</div>
+      </div>
+    </section>
+
+    <section class="unit u4" id="u4">
+      <h3 class="unit-title"><span class="badge">Unit 4</span> Real Repair, With Our Hands</h3>
+      <p class="unit-sub">Feeling sad is not the same as doing something.</p>
+      <p class="quote">&ldquo;Decolonization must manifest in the actual transfer of land, labor, and money&hellip; It requires us to get our hands in the dirt.&rdquo;</p>
+
+      <div class="block">
+        <h4><span class="ico">&#9758;</span> What this is about</h4>
+        <p>Guilt is easy and cheap; it can even feel like doing something when it is not. Real repair is unglamorous work &mdash; showing up with your body, following Indigenous direction, moving land, labor, and money toward the people who were harmed. It asks a real question: what am I actually willing to give up? Growing up as a Friend means moving from &ldquo;they never told us&rdquo; &mdash; which is a child&rsquo;s answer &mdash; to &ldquo;we are responsible for what we do now that we know.&rdquo;</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#9998;</span> Key words</h4>
+        <div class="words">
+          <div class="word"><b>Decolonization</b><span>Returning land, power, and resources that were taken.</span></div>
+          <div class="word"><b>Solidarity</b><span>Standing with people through action, not just sympathy.</span></div>
+          <div class="word"><b>Covenant</b><span>A serious promise you intend to keep.</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128172;</span> Talk it through</h4>
+        <ul>
+          <li>What is the difference between feeling bad about something and repairing it?</li>
+          <li>What is something real &mdash; time, comfort, money, land &mdash; that repair might ask of us?</li>
+          <li>How do you move from &ldquo;nobody told me&rdquo; to &ldquo;now it is my responsibility&rdquo;?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#128506;</span> Do something</h4>
+        <p>Choose one concrete act your group can commit to under Indigenous direction &mdash; showing up for a work day, supporting a land-return effort, or a giving commitment. Do the unglamorous part together, and reflect afterward on what it cost and what it built.</p>
+      </div>
+
+      <div class="block">
+        <h4><span class="ico">&#10000;</span> Sit with it</h4>
+        <p>What is one thing you are actually willing to give up or show up for? Name it.</p>
+        <textarea class="journal" data-key="u4" placeholder="Write your reflection here&hellip;"></textarea>
+        <div class="saved-flag">Saved</div>
+      </div>
+    </section>
+
+    <div class="people" id="people">
+      <h3>People &amp; Places to Know</h3>
+      <div class="pcard"><b>Grace Yellowhair &amp; Theodore Rogers</b><p>Native children, ages fifteen and eight, who died in the boarding-school era and lie in unmarked graves in the West Branch, Iowa, cemetery.</p></div>
+      <div class="pcard"><b>Benjamin &amp; Elizabeth Miles</b><p>Quakers who operated a storefront school for Native children in West Branch, Iowa.</p></div>
+      <div class="pcard"><b>J.D. Miles</b><p>Quaker agent at the Cheyenne-Arapaho Agency who signed papers sending 227 Arapaho and Cheyenne children to the Carlisle Indian School in Pennsylvania.</p></div>
+      <div class="pcard"><b>Carlisle Indian Industrial School</b><p>A government boarding school in Pennsylvania (opened 1879) designed to strip Native children of their languages and cultures. Many children never returned home.</p></div>
+      <div class="pcard"><b>Scattergood Friends School</b><p>A Quaker boarding high school in Iowa, about two miles from the West Branch cemetery.</p></div>
+      <div class="pcard"><b>Great Plains Action Society</b><p>An Indigenous-led movement active in Iowa today &mdash; a reminder that Native leadership is present and living, not only historical.</p></div>
+    </div>
+
+    <div class="covenant" id="covenant">
+      <h3>An Older Friends&rsquo; Covenant</h3>
+      <p>As we finish, we can turn queries into promises. Read these slowly. Which can you make honestly, today?</p>
+      <ol>
+        <li>I will learn the specific history of the ground I live on, by its real names.</li>
+        <li>I will not let &ldquo;they meant well&rdquo; be the end of a hard story.</li>
+        <li>I will seek truth through respectful relationship, and ask before repeating what is not mine.</li>
+        <li>I will follow Indigenous leadership, and do the unglamorous work with my hands.</li>
+        <li>I accept that now that the truth has reached me, I am responsible for what I do with it.</li>
+      </ol>
+    </div>
+
+    <footer class="pf">Held in the Light. &mdash; For use in First Day School with young Friends. Notes are saved in this browser.</footer>
+  </main>
+</div>
+
+<script>
+  // Journal autosave
+  document.querySelectorAll(".journal").forEach(ta => {
+    const key = "sg:" + ta.dataset.key;
+    try { const v = localStorage.getItem(key); if (v !== null) ta.value = v; } catch(e){}
+    const flag = ta.parentElement.querySelector(".saved-flag");
+    let t;
+    ta.addEventListener("input", () => {
+      try { localStorage.setItem(key, ta.value); } catch(e){}
+      clearTimeout(t); flag.classList.add("show");
+      t = setTimeout(() => flag.classList.remove("show"), 1200);
+    });
+  });
+  // Scroll-spy
+  const links = document.querySelectorAll("nav a");
+  const secs = [...links].map(l => document.getElementById(l.dataset.target));
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.dataset.target === e.target.id)); });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  secs.forEach(s => s && obs.observe(s));
+</script>
+</body>
+</html>

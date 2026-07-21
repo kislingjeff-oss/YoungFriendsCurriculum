@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queries for the Religious Education Committee</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --paper: #ffffff;
+    --ink: #3a3a3a;
+    --muted: #6f6a63;
+    --sage: #cfe0cf;
+    --sage-deep: #7fa07f;
+    --sky: #d5e4ef;
+    --sky-deep: #7fa0bd;
+    --sand: #f0e6d6;
+    --clay: #e9d3c8;
+    --clay-deep: #c69a86;
+    --lav: #e2dcef;
+    --lav-deep: #9d8fc0;
+    --line: #e7e2d8;
+    --done: #b6d4b6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* Sidebar */
+  nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px 20px;
+    background: linear-gradient(180deg, var(--sage) 0%, var(--sky) 100%);
+  }
+  nav h2 {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+    transition: background 0.15s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.55); }
+  nav a.active { background: var(--paper); font-weight: 600; }
+  nav a .sec-num {
+    display: inline-block;
+    width: 22px;
+    color: var(--sage-deep);
+    font-weight: 700;
+  }
+  .progress-box {
+    margin-top: 24px;
+    padding: 14px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+  }
+  .progress-box .label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .bar {
+    height: 10px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--sage-deep);
+    transition: width 0.3s ease;
+  }
+  .progress-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .nav-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: var(--paper);
+    color: var(--ink);
+    transition: transform 0.1s, box-shadow 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  .btn.ghost { background: rgba(255,255,255,0.4); box-shadow: none; }
+
+  /* Main */
+  main { padding: 48px 56px 96px; }
+  header.masthead { margin-bottom: 40px; }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.02rem;
+    max-width: 60ch;
+  }
+
+  section.query-section {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 32px 34px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.04);
+    scroll-margin-top: 24px;
+  }
+  section.query-section h3 {
+    font-size: 1.3rem;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .roman {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--paper);
+    background: var(--sage-deep);
+    border-radius: 8px;
+    padding: 4px 10px;
+    letter-spacing: 0.04em;
+  }
+  section.s1 .roman { background: var(--sage-deep); }
+  section.s2 .roman { background: var(--clay-deep); }
+  section.s3 .roman { background: var(--sky-deep); }
+  section.s4 .roman { background: var(--lav-deep); }
+
+  .quote {
+    font-style: italic;
+    color: var(--muted);
+    border-left: 4px solid var(--line);
+    padding: 6px 0 6px 18px;
+    margin: 18px 0 24px;
+  }
+  section.s1 .quote { border-color: var(--sage); }
+  section.s2 .quote { border-color: var(--clay); }
+  section.s3 .quote { border-color: var(--sky); }
+  section.s4 .quote { border-color: var(--lav); }
+
+  .query {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .query:last-child { padding-bottom: 4px; }
+  .query-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .check {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid var(--sage-deep);
+    background: var(--paper);
+    cursor: pointer;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  section.s2 .check { border-color: var(--clay-deep); }
+  section.s3 .check { border-color: var(--sky-deep); }
+  section.s4 .check { border-color: var(--lav-deep); }
+  .check svg { width: 15px; height: 15px; opacity: 0; transition: opacity 0.15s; }
+  .query.done .check { background: var(--done); border-color: var(--done); }
+  .query.done .check svg { opacity: 1; }
+  .query.done .q-text { color: var(--muted); }
+  .q-text { flex: 1; }
+  .q-text p { margin: 0; }
+
+  .notes-wrap { margin: 14px 0 0 40px; }
+  .notes-wrap label {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 60px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--sand);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    line-height: 1.5;
+  }
+  textarea:focus { outline: 2px solid var(--sage-deep); background: #fffef9; }
+
+  .saved-flag {
+    font-size: 0.75rem;
+    color: var(--sage-deep);
+    margin-top: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .saved-flag.show { opacity: 1; }
+
+  footer.pagefoot {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 24px 0 0;
+  }
+
+  /* Print */
+  @media print {
+    nav { display: none; }
+    .wrap { grid-template-columns: 1fr; max-width: none; }
+    main { padding: 0; }
+    section.query-section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .check { display: none; }
+    .notes-wrap textarea {
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid #ccc;
+      padding-left: 0;
+    }
+    .btn, .nav-actions { display: none; }
+    .query.done .q-text { color: var(--ink); }
+  }
+
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; }
+    main { padding: 32px 22px 64px; }
+  }
+</style>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="topbar" style="position:relative"><div class="topbar-inner"><a class="brand" href="index.html">Auditing Our History<small>An Electronic Textbook for Young Friends</small></a><a class="navlink" href="index.html">Home</a><a class="navlink active" href="audit.html">The Audit</a><a class="navlink" href="guide.html">Study Guide</a><a class="navlink" href="library.html">Library</a><a class="navlink" href="facilitator.html">For Leaders</a></div></div>
+<div class="wrap">
+  <nav id="nav">
+    <h2>Contents</h2>
+    <a href="#s1" data-target="s1"><span class="sec-num">I</span>Local Silences</a>
+    <a href="#s2" data-target="s2"><span class="sec-num">II</span>Narrative of Benevolence</a>
+    <a href="#s3" data-target="s3"><span class="sec-num">III</span>Through Relationship</a>
+    <a href="#s4" data-target="s4"><span class="sec-num">IV</span>Material Repair</a>
+
+    <div class="progress-box">
+      <div class="label">Queries discussed</div>
+      <div class="bar"><span id="barFill"></span></div>
+      <div class="progress-count" id="progressCount">0 of 12</div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn" onclick="window.print()">Print / export handout</button>
+      <button class="btn ghost" onclick="resetAll()">Clear all marks &amp; notes</button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="masthead">
+      <div class="eyebrow">A Quaker Meeting &middot; Religious Education Committee</div>
+      <h1>Queries for Auditing the First Day School Curriculum</h1>
+      <p class="subtitle">These queries are offered to help a Quaker meeting and other meetings examine how we teach our history, where our silences live, and how we prepare our young people to move from the passive comfort of &ldquo;not knowing&rdquo; into the active labor of decolonial repair. Mark each query as your committee discusses it, and record your reflections below. Your marks and notes are saved in this browser.</p>
+    </header>
+
+    <section class="query-section s1" id="s1">
+      <h3><span class="roman">I</span> On the Specificity of Our Local Silences</h3>
+      <p class="quote">&ldquo;The gap does not announce itself. It ran alongside me for decades&hellip; in four years at a Quaker school, six miles from where Quakers had operated a boarding school for Native children, with two miles between me and Grace Yellowhair&rsquo;s grave, I was given no map for any of it.&rdquo;</p>
+    </section>
+
+    <section class="query-section s2" id="s2">
+      <h3><span class="roman">II</span> On Dismantling the &ldquo;Narrative of Benevolence&rdquo;</h3>
+      <p class="quote">&ldquo;A narrative of benevolence is an unusually effective concealing device precisely because it is sincere&hellip; Teachers sincerely believed they were &lsquo;helping&rsquo; the Native children&hellip; And they felt they could pass that belief, undisturbed, to their descendants.&rdquo;</p>
+    </section>
+
+    <section class="query-section s3" id="s3">
+      <h3><span class="roman">III</span> On Reassembling the Story Through Relationship</h3>
+      <p class="quote">&ldquo;A withholding is not a gap in the information; it is a break in a relationship. The only thing that repairs a withholding is to restore the relationship by building a physical, accountable channel.&rdquo;</p>
+    </section>
+
+    <section class="query-section s4" id="s4">
+      <h3><span class="roman">IV</span> On Preparing the Body for Material Repair</h3>
+      <p class="quote">&ldquo;Decolonization must manifest in the actual transfer of land, labor, and money&hellip; It requires us to get our hands in the dirt, committing to the unglamorous work of restoring what was taken.&rdquo;</p>
+    </section>
+
+    <footer class="pagefoot">
+      Held in the Light. &mdash; For discernment in Meeting for Business, Ministry &amp; Counsel, or Peace &amp; Social Concerns.
+    </footer>
+  </main>
+</div>
+
+<script>
+  const QUERIES = {
+    s1: [
+      "Are we teaching our children the specific, local geography of our complicity? Do our lessons name the actual storefront school operated by Benjamin and Elizabeth Miles in West Branch, the 227 Arapaho and Cheyenne children sent to Carlisle by Quaker agent J.D. Miles from the Cheyenne-Arapaho Agency, and the unmarked graves of fifteen-year-old Grace Yellowhair and eight-year-old Theodore Rogers lying in the West Branch, Iowa, cemetery?",
+      "Do we allow our local history to remain an abstract, comfortable map, or do we guide young Friends to the physical soil where these children lived and died under our ancestors&rsquo; care?",
+      "How are we helping our students locate the &ldquo;unmarked stories&rdquo; that are buried literally in the ground we walk?"
+    ],
+    s2: [
+      "When we teach Quaker history, do we present our &ldquo;good intentions&rdquo; as an alibi that shields us from the devastating reality of forced cultural assimilation?",
+      "Are we willing to teach young Friends that our ancestors&mdash;even when acting with sincere humanitarian convictions&mdash;actively participated in the destruction of Indigenous families, languages, and spiritual systems?",
+      "How does our curriculum help children identify the difference between genuine spiritual faithfulness and a &ldquo;peace policy&rdquo; that served as the moral handmaiden to land theft and cultural genocide?"
+    ],
+    s3: [
+      "Are we treating Indigenous history as &ldquo;missing data&rdquo; to be found in books, or are we teaching young Friends that truth can only travel through the slow, accountable channel of relationship?",
+      "Do our lessons present Native peoples only as historical, &ldquo;vanishing&rdquo; figures of the nineteenth century, or do we introduce our children to the living, sovereign, modern leadership of Indigenous-led movements in Iowa today, such as the Great Plains Action Society?",
+      "Are we teaching our children that &ldquo;stories have rules&rdquo;&mdash;that we do not own the histories entrusted to us, and that we must seek permission and respect boundaries before repeating them?"
+    ],
+    s4: [
+      "Does our religious education settle for a &ldquo;cocktail of white guilt&rdquo; that leads only to sad reflection and inaction, or does it challenge us to ask what we are actually being asked to relinquish?",
+      "Are we actively forming the physical, communal capacities our young people will need to do the unglamorous work of solidarity&mdash;the habit of showing up in their bodies, following Indigenous direction, and pushing through physical discomfort?",
+      "How does our First Day School transition young adults from the passive posture of &ldquo;they did not tell us&rdquo; (permanent childhood) to the active adult covenant of &ldquo;we are responsible for what we do with the truth now that it has reached us&rdquo;?"
+    ]
+  };
+
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+      catch (e) { return fallback; }
+    },
+    set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  };
+
+  let totalQueries = 0;
+
+  function buildQueries() {
+    Object.keys(QUERIES).forEach(sec => {
+      const section = document.getElementById(sec);
+      QUERIES[sec].forEach((text, i) => {
+        totalQueries++;
+        const id = sec + "-q" + i;
+        const done = store.get("done:" + id, false);
+        const note = store.get("note:" + id, "");
+
+        const wrap = document.createElement("div");
+        wrap.className = "query" + (done ? " done" : "");
+        wrap.id = id;
+        wrap.innerHTML =
+          '<div class="query-head">' +
+            '<div class="check" role="checkbox" aria-checked="' + done + '" tabindex="0">' + CHECK_SVG + '</div>' +
+            '<div class="q-text"><p>' + text + '</p></div>' +
+          '</div>' +
+          '<div class="notes-wrap">' +
+            '<label>Committee reflection</label>' +
+            '<textarea placeholder="Record what the committee discerned&hellip;">' + escapeHtml(note) + '</textarea>' +
+            '<div class="saved-flag">Saved</div>' +
+          '</div>';
+        section.appendChild(wrap);
+
+        const check = wrap.querySelector(".check");
+        check.addEventListener("click", () => toggle(id, wrap));
+        check.addEventListener("keydown", e => {
+          if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(id, wrap); }
+        });
+
+        const ta = wrap.querySelector("textarea");
+        const flag = wrap.querySelector(".saved-flag");
+        let t;
+        ta.addEventListener("input", () => {
+          store.set("note:" + id, ta.value);
+          clearTimeout(t);
+          flag.classList.add("show");
+          t = setTimeout(() => flag.classList.remove("show"), 1200);
+        });
+      });
+    });
+    updateProgress();
+  }
+
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function toggle(id, wrap) {
+    const done = !wrap.classList.contains("done");
+    wrap.classList.toggle("done", done);
+    wrap.querySelector(".check").setAttribute("aria-checked", done);
+    store.set("done:" + id, done);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let done = 0;
+    document.querySelectorAll(".query.done").forEach(() => done++);
+    const pct = totalQueries ? Math.round((done / totalQueries) * 100) : 0;
+    document.getElementById("barFill").style.width = pct + "%";
+    document.getElementById("progressCount").textContent = done + " of " + totalQueries;
+  }
+
+  function resetAll() {
+    if (!confirm("Clear every mark and reflection note? This cannot be undone.")) return;
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith("done:") || k.startsWith("note:")) localStorage.removeItem(k);
+    });
+    document.querySelectorAll(".query").forEach(w => {
+      w.classList.remove("done");
+      w.querySelector(".check").setAttribute("aria-checked", "false");
+      w.querySelector("textarea").value = "";
+    });
+    updateProgress();
+  }
+
+  // Scroll-spy for nav highlight
+  function initNav() {
+    const links = document.querySelectorAll("nav a");
+    const sections = [...links].map(l => document.getElementById(l.dataset.target));
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(l => l.classList.toggle("active", l.dataset.target === en.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sections.forEach(s => obs.observe(s));
+  }
+
+  buildQueries();
+  initNav();
+</script>
+</body>
+</html>
